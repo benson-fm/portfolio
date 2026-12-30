@@ -18,6 +18,8 @@ Point the reverse proxy or tunnel at that port. It handles TLS, HSTS and the HTT
 
 To change the address or port, set `BIND_ADDR` and `PORT` in `.env`. Use `BIND_ADDR=0.0.0.0` if the proxy runs on another machine.
 
+If the proxy or tunnel runs in its own container on the same machine, it cannot reach `127.0.0.1:8080`. Put both containers on a shared Docker network and point it at `http://web:8080`.
+
 To build for both architectures and push to a registry:
 
     docker buildx build --platform linux/amd64,linux/arm64 -t REGISTRY/portfolio --push .
