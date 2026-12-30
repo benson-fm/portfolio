@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benson Manzano | DevOps and Platform Engineering, UC Irvine</title>
+  <meta name="description" content="Benson Manzano is a computer science student at UC Irvine, graduating in 2027 and looking for new grad roles in DevOps, platform engineering and SRE.">
+  <link rel="canonical" href="https://www.bensonmanzano.com/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Benson Manzano">
+  <meta property="og:title" content="Benson Manzano | DevOps and Platform Engineering">
+  <meta property="og:description" content="Computer science student at UC Irvine, graduating in 2027 and looking for new grad roles in DevOps, platform engineering and SRE.">
+  <meta property="og:url" content="https://www.bensonmanzano.com/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Benson Manzano | DevOps and Platform Engineering">
+  <meta name="twitter:description" content="Computer science student at UC Irvine, graduating in 2027 and looking for new grad roles in DevOps, platform engineering and SRE.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Benson Manzano",
+    "url": "https://www.bensonmanzano.com/",
+    "email": "mailto:bensonfmanzano@gmail.com",
+    "description": "Computer science student at UC Irvine, specializing in Networked Systems and graduating in 2027.",
+    "jobTitle": "Software Engineering Intern",
+    "worksFor": { "@type": "Organization", "name": "WeCanInspire" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "UC Irvine" },
+    "knowsAbout": ["DevOps", "Platform engineering", "SRE", "Networked Systems", "Linux", "Kubernetes", "Terraform", "AWS"],
+    "sameAs": [
+      "https://github.com/benson-fm",
+      "https://www.linkedin.com/in/benson-manzano/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Benson Manzano</h1>
+    <p>I study computer science at UC Irvine, specializing in Networked Systems, and I graduate in 2027. My work is mostly on the systems other software runs on: servers, networks, testing and monitoring.</p>
+    <p>I’m looking for 2027 new grad roles in DevOps, platform engineering, infrastructure and SRE. I’d prefer Southern California and I’m open to other locations.</p>
+    <ul class="links">
+      <li><a href="https://drive.google.com/file/d/1OFU426gij7da5reaciw3G2iHu429aKdj/view">Resume</a></li>
+      <li><a href="https://github.com/benson-fm">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/benson-manzano/">LinkedIn</a></li>
+      <li><a href="mailto:bensonfmanzano@gmail.com">Email</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+
+      <article>
+        <h3>WeCanInspire</h3>
+        <p class="meta">Software Engineering Intern, <time datetime="2025-09">Sep&nbsp;2025</time>&nbsp;–&nbsp;Present</p>
+        <ul>
+          <li>Led the move from print logging to structured logging in Python for an educational platform.</li>
+          <li>Building a logging API and a production dashboard that bring logs from across services into one place.</li>
+          <li>Work on linting and validation tooling.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Oracle</h3>
+        <p class="meta">Software Engineering Intern, Business Object Spectra Service, <time datetime="2026-06">Jun</time>&nbsp;–&nbsp;<time datetime="2026-08">Aug&nbsp;2026</time>, Redwood Shores</p>
+        <ul>
+          <li>Worked on a prototype metadata catalog and co-designed its 24-table data model with 6 engineers.</li>
+          <li>Built a JavaScript plugin and the Java/JDBC ingestion.</li>
+          <li>Tested the work with Jest and Jenkins CI.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>USAA</h3>
+        <p class="meta">Intern, DevSecRegOps team</p>
+        <ul>
+          <li>Created a Terratest library for USAA’s AWS modules, to cut duplicated test code and pipeline run time.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>UCI School of Medicine</h3>
+        <p class="meta">Intern</p>
+      </article>
+
+      <article>
+        <h3>IEEE at UC Irvine</h3>
+        <p class="meta">Web server administrator</p>
+        <ul>
+          <li>Administer the Debian and nginx server for <a href="https://ieee.ics.uci.edu">ieee.ics.uci.edu</a>.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>FUSION, Filipinx student organization at UC Irvine</h3>
+        <p class="meta">Founder and lead, computer science program</p>
+        <ul>
+          <li>Founded and led a project-based computer science program with over 70 participants.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+
+      <article>
+        <h3><a href="https://github.com/benson-fm/homelab-arp-asyncio-proc">netmon</a></h3>
+        <p>A Python monitor for my homelab, a Raspberry Pi 5 and an AWS VM connected over Tailscale. It runs TCP checks concurrently with asyncio, reads system stats from <code>/proc</code> and warns when ARP entries change. It uses systemd, Prometheus and Grafana.</p>
+        <p>In a benchmark of 20 unreachable hosts with a 2-second timeout, checking them one at a time took 40.05 seconds and checking them concurrently took 2.00 seconds.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://github.com/benson-fm/netlab">netlab</a></h3>
+        <p>A service-provider-style network that runs in containers and is generated from one YAML file. It uses containerlab and six FRRouting routers, with an IS-IS core, eBGP to the sites and iBGP over a GRE tunnel.</p>
+        <p>The pytest suites check the control plane, the data plane, and that traffic recovers within a 15-second budget after a core link fails.</p>
+      </article>
+
+      <article>
+        <h3><a href="https://github.com/benson-fm/stockwise">StockWise</a></h3>
+        <p>News sentiment for stocks, built with React, Flask and Google Gemini.</p>
+      </article>
+
+      <article>
+        <h3>Homelab</h3>
+        <p>I run a multi-node k3s cluster across a Raspberry Pi and cloud VMs.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl>
+        <div><dt>Languages</dt><dd>Go, Python, Bash, JavaScript, Java, SQL</dd></div>
+        <div><dt>Infrastructure</dt><dd>Linux, Docker, Kubernetes (k3s), Terraform, AWS, nginx</dd></div>
+        <div><dt>Observability</dt><dd>Prometheus, Grafana, structured logging</dd></div>
+        <div><dt>Networking</dt><dd>BGP, IS-IS, OSPF</dd></div>
+        <div><dt>CI</dt><dd>GitHub Actions, Jenkins</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <p>Email me at <a href="mailto:bensonfmanzano@gmail.com">bensonfmanzano@gmail.com</a>. I’m also on <a href="https://www.linkedin.com/in/benson-manzano/">LinkedIn</a> and <a href="https://github.com/benson-fm">GitHub</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,23 +1,31 @@
+# bensonmanzano.com
 
-
-## Portfolio Website
-
-This is the repo of my personal website!
-
-## Tech Stack
-
-<div align='center'>
-  
-  ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-  ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
-  ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white)
-  ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
-  ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-  ![Framer](https://img.shields.io/badge/Framer-black?style=for-the-badge&logo=framer&logoColor=blue)
-  ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
-</div>
+Static HTML and one CSS file, served by nginx. There is no build step.
 
 ## Preview
 
-![Screenshot 2024-07-27 234526](https://github.com/user-attachments/assets/3e28dfea-a078-4dac-9f65-69a961697039)
-![Screenshot 2024-07-27 234600](https://github.com/user-attachments/assets/ddce96c2-1424-4394-b713-413cfb91a208)
+    python3 -m http.server 8000 --directory site
+
+Open http://localhost:8000. The 404 page, headers and caching need nginx, so use the container to check those.
+
+## Run
+
+    docker compose up -d --build
+
+The site is then on http://127.0.0.1:8080, and `/healthz` returns `ok`. It is set up for amd64 and arm64, including a Raspberry Pi 5 with a 64-bit OS.
+
+Point the reverse proxy or tunnel at that port. It handles TLS, HSTS and the HTTP to HTTPS redirect, and should pass the original `Host` header so that nginx can redirect `bensonmanzano.com` to `www.bensonmanzano.com`.
+
+To change the address or port, set `BIND_ADDR` and `PORT` in `.env`. Use `BIND_ADDR=0.0.0.0` if the proxy runs on another machine.
+
+To build for both architectures and push to a registry:
+
+    docker buildx build --platform linux/amd64,linux/arm64 -t REGISTRY/portfolio --push .
+
+## Update
+
+1. Edit `site/index.html`. If the title, intro, role or links change, update the meta tags and the JSON-LD block in the `<head>` too.
+2. Set `lastmod` in `site/sitemap.xml` to today.
+3. Run `docker compose up -d --build` again.
+
+CSS and favicon changes can take up to an hour to reach returning visitors.

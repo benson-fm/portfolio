@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #1c2024;
+  --muted: #565e66;
+  --line: #d9dde1;
+  --accent: #0b5f6b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a;
+    --text: #e4e7ea;
+    --muted: #a3abb3;
+    --line: #343a40;
+    --accent: #7cc5d0;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  max-width: 43rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 5rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: 0 0 1rem; font-size: 2.125rem; letter-spacing: -0.015em; }
+h2 {
+  margin: 3rem 0 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.375rem;
+}
+h3 { margin: 0; font-size: 1.0625rem; }
+
+p, li { text-wrap: pretty; }
+p { margin: 0 0 0.75rem; }
+article { margin-bottom: 1.75rem; }
+article h3 + p:not(.meta) { margin-top: 0.25rem; }
+article ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+article li { margin-bottom: 0.25rem; }
+article li::marker { color: var(--muted); }
+.meta { margin: 0; text-wrap: balance; color: var(--muted); font-size: 0.9375rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 1px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.links a { display: inline-block; padding: 0.25rem 0; }
+
+code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 9rem 1fr; margin-bottom: 0.5rem; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+
+@media (max-width: 30rem) {
+  body { padding-top: 2.5rem; padding-bottom: 3rem; }
+  dl div { display: block; margin-bottom: 0.75rem; }
+}
+
+@media print {
+  body { padding: 0; }
+  article { break-inside: avoid; }
+}

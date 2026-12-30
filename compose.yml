@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    image: portfolio
+    restart: unless-stopped
+    ports:
+      # Local only by default. Set BIND_ADDR if the proxy is on another machine.
+      - "${BIND_ADDR:-127.0.0.1}:${PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
